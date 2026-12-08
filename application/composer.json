@@ -1,0 +1,13 @@
+{
+  "name": "tutorbuddy/updated",
+  "description": "Reconstructed Tutor Buddy PHP/MySQL MVP",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*"
+  },
+  "scripts": {
+    "lint": "php -l public/index.php"
+  }
+}
