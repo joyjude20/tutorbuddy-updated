@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-$dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', getenv('DB_HOST') ?: '127.0.0.1', getenv('DB_PORT') ?: '3306', getenv('DB_DATABASE') ?: 'tutor_buddy');
-$pdo = new PDO($dsn, getenv('DB_USERNAME') ?: 'root', getenv('DB_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', getenv('DB_HOST') ?: '127.0.0.1', getenv('DB_PORT') ?: '3306', getenv('DB_NAME') ?: 'tutorbuddy');
+$pdo = new PDO($dsn, getenv('DB_USER') ?: 'root', getenv('DB_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
 $tables = $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
 foreach (['users', 'bookings'] as $table) {
@@ -13,7 +13,7 @@ foreach (['users', 'bookings'] as $table) {
 }
 
 $expected = [
-    'users' => ['id','first_name','last_name','email','password_hash','role','city','subjects','availability'],
+    'users' => ['id','first_name','last_name','email','password_hash','role','city','subjects','availability','is_active'],
     'bookings' => ['id','student_id','tutor_id','subject','session_date','duration_minutes','status'],
 ];
 foreach ($expected as $table => $columns) {
