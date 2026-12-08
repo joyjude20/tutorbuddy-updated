@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve the application's public assets while keeping the source tree private.
+RewriteRule ^assets/(.*)$ application/public/assets/$1 [END]
+
+# Route application pages through the front controller.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [END,QSA]
