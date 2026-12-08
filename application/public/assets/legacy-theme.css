@@ -1,0 +1,38 @@
+/* Tutor Buddy visual refresh: palette sampled from the original static site.
+   This is an adaptation for the reconstructed PHP application, not a copy of its legacy theme. */
+:root{
+  --ink:#1c1c1c;
+  --blue:#6A307D;
+  --pale:#F7F0FA;
+  --muted:#676767;
+  --line:#eeeeee;
+  --accent:#F97316;
+  --surface:#FCFCFC;
+}
+body{background:#fff;color:var(--ink)}
+header{border-bottom:1px solid #eee;background:rgba(255,255,255,.96)}
+.brand{font-size:21px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav a:hover,.link:hover{color:var(--accent)}
+.btn{background:var(--blue);border-color:var(--blue);border-radius:5px;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn:hover{background:#542465;border-color:#542465;transform:translateY(-1px)}
+.btn.outline{color:var(--blue);border-color:#d9c7e0}
+.btn.outline:hover{background:var(--pale)}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:12px -40px 12px 36%;border-radius:8px;background:linear-gradient(135deg,#fbf7fc,#fff7f0)}
+.hero h1 em{color:var(--accent)}
+.heroart{border-radius:10px;background:linear-gradient(145deg,#f7eff9,#fff1e8)}
+.heroart b{background:var(--blue);border-radius:22px;box-shadow:12px 12px 0 #f9731626}
+.heroart span{border-radius:5px}
+.steps article{background:#faf7fb;border:1px solid #f0e7f3;border-radius:7px}
+.steps b,small{color:var(--blue)}
+.panel{border-radius:8px;box-shadow:0 12px 34px #1c1c1c0a}
+.field input:focus,.field textarea:focus,.field select:focus,.search input:focus{outline:2px solid #6A307D26;border-color:var(--blue)}
+.avatar{background:#f4eaf7;color:var(--blue);border-radius:12px}
+.tags,.tutor a{color:var(--blue)}
+.tutor{border-color:#eee}
+.tutor a:hover{color:var(--accent)}
+.flash{background:#f0f8f1}
+footer{background:#1c1c1c;color:#ddd}
+.empty{background:#faf7fb}
+@media(max-width:760px){.hero:before{inset:0;border-radius:8px}.hero{padding:38px 18px}}
