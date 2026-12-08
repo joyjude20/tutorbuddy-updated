@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - application/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: tutorbuddy
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: tutorbuddy
+      MYSQL_USER: ${DB_USER:-tutorbuddy}
+      MYSQL_PASSWORD: ${DB_PASS:?Set DB_PASS in application/.env and export it for Compose}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your deployment environment}
+    volumes:
+      - tutorbuddy-db:/var/lib/mysql
+      - ./application/database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  tutorbuddy-db:
