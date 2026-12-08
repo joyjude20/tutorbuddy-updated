@@ -1,0 +1,5 @@
+/application/.env
+/application/vendor/
+/application/storage/logs/
+.DS_Store
+*.log
