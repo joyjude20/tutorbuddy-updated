@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS users (
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX idx_users_role_active (role, active),
+  INDEX idx_users_role_active (role, is_active),
   INDEX idx_users_city (city)
 ) ENGINE=InnoDB;
 
