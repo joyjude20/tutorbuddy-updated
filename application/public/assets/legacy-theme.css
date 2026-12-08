@@ -36,3 +36,26 @@ nav a:hover,.link:hover{color:var(--accent)}
 footer{background:#1c1c1c;color:#ddd}
 .empty{background:#faf7fb}
 @media(max-width:760px){.hero:before{inset:0;border-radius:8px}.hero{padding:38px 18px}}
+
+/* Legacy-inspired page composition */
+.avatar-photo{width:64px;height:64px;flex:none;object-fit:cover;border-radius:12px;border:3px solid #f4eaf7}
+.tutor{align-items:flex-start;padding:25px 22px;margin:14px 0;border:1px solid #eee;border-radius:9px;background:#fff;box-shadow:0 8px 24px #21152a08}
+.tutor h3{margin:.1em 0 .25em;font-size:1.2rem}
+.tutor p{max-width:760px}
+.tutor .tags{display:inline-block;background:#f8f1fa;padding:5px 10px;border-radius:4px;font-size:13px}
+.hero{min-height:470px;gap:44px}
+.heroart{position:relative;overflow:hidden;min-height:360px}
+.heroart:before,.heroart:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.heroart:before{width:230px;height:230px;right:4%;top:-60px;background:#f9731618}
+.heroart:after{width:150px;height:150px;left:6%;bottom:-45px;background:#6a307d16}
+.heroart b,.heroart span{position:relative;z-index:1}
+.heading{padding-top:64px}
+.heading h1{font-size:clamp(2.3rem,4vw,3.4rem)}
+.detail{align-items:start}
+.detail>.panel:first-child{padding:36px}
+.detail>.panel:first-child h1{font-size:clamp(2rem,3.5vw,3rem)}
+.search{max-width:760px;padding:10px;background:#faf7fb;border:1px solid #f0e7f3;border-radius:8px}
+.booking{align-items:center;padding:22px 18px;margin:10px 0;border:1px solid #eee;border-radius:8px}
+.booking .btn{margin:3px}
+.auth>div{padding:24px 0}
+@media(max-width:760px){.tutor{padding:18px 14px}.hero{min-height:0}.heroart{min-height:260px}.booking{padding:16px}.avatar-photo{width:54px;height:54px}}
