@@ -43,3 +43,42 @@ jobs:
           DB_USER: root
           DB_PASS: root
         run: php application/tests/smoke.php
+      - name: Set up Node for browser tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run application for browser tests
+        env:
+          APP_ENV: test
+          SESSION_SECURE: 'false'
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_NAME: tutorbuddy
+          DB_USER: root
+          DB_PASS: root
+        run: |
+          php -S 127.0.0.1:8080 -t application/public > /tmp/tutorbuddy-server.log 2>&1 &
+          echo $! > /tmp/tutorbuddy-server.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/tutorbuddy-server.log
+          exit 1
+      - name: Chromium visual and functional smoke test
+        env:
+          APP_URL: http://127.0.0.1:8080
+        run: |
+          mkdir -p artifacts
+          node application/tests/browser-smoke.mjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutorbuddy-browser-screenshots
+          path: artifacts/
+          if-no-files-found: ignore
