@@ -3,6 +3,7 @@
 This application is a new implementation based on the available Tutor Buddy project report and supplied interface pages. It is **not** the recovered original CodeIgniter backend or Flutter client and should not be represented as proof that every feature existed in the original undergraduate submission.
 
 ### Features
+- Responsive interface using a refreshed version of the original Tutor Buddy purple/orange visual palette
 - Student, tutor, and combined-role registration
 - Login/logout with password hashing
 - Tutor profile editing
