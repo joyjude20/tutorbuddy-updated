@@ -6,4 +6,4 @@ RUN sed -ri 's!/var/www/html!/var/www/application/public!g' /etc/apache2/sites-a
 COPY application/ /var/www/application/
 RUN chown -R www-data:www-data /var/www/application
 EXPOSE 80
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD php -r '$$s=@file_get_contents("http://127.0.0.1/"); exit($$s===false?1:0);'
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD php -r 'exit(@file_get_contents("http://127.0.0.1/")===false?1:0);'
