@@ -1,33 +1,35 @@
 ## Tutor Buddy — reconstructed PHP/MySQL MVP
 
-This application is a new implementation based on the available Tutor Buddy project report and supplied interface pages. It is **not** the recovered original CodeIgniter backend or Flutter client and should not be represented as proof that every feature existed in the original undergraduate submission.
+This is a new implementation based on the available Tutor Buddy project report and supplied interface pages. It is **not** the recovered original CodeIgniter backend or Flutter client.
 
-### Features
-- Responsive interface using a refreshed version of the original Tutor Buddy purple/orange visual palette
+### Included
+- Responsive interface with a refreshed purple/orange Tutor Buddy visual identity
 - Student, tutor, and combined-role registration
-- Login/logout with password hashing
-- Tutor profile editing
-- Tutor search and detail pages
-- Session booking requests and booking status management
-- CSRF protection, output escaping, and parameterized PDO queries
+- Login/logout with password hashing and password-hash upgrades
+- Tutor profile editing, search and detail pages
+- Session requests and tutor/student booking status transitions
+- CSRF protection, output escaping, parameterized PDO queries, security headers and secure-cookie configuration
+- Booking-overlap checks when requests are created and accepted
+- GitHub Actions checks for PHP syntax, Composer metadata, MySQL schema and Chromium browser flows
 
 ### Requirements
 - PHP 8.2+ with PDO MySQL
 - MySQL 8+
-- Composer (for dependency validation; runtime uses PHP PDO)
+- Composer for metadata validation
+- Node 22 and Playwright/Chromium for browser tests
 
-### Setup
-1. Create a MySQL user with permission to create/use the `tutorbuddy` database, or create that database yourself.
-2. Import `database/schema.sql` (it creates and selects the `tutorbuddy` database).
-3. Copy `.env.example` to `.env` and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` to match your MySQL setup.
-4. Set `SESSION_SECURE=true` when serving the app over HTTPS.
-5. Configure your web server document root to `public/` so `.env` remains outside the public web root.
-6. Ensure PHP can read the environment configuration used by your deployment.
+### Local setup
+1. Create a MySQL database/user or use the supplied schema.sql.
+2. Copy .env.example to .env and configure DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.
+3. Set APP_ENV=local and SESSION_SECURE=false for local HTTP development only.
+4. Point the web server document root at public/; keep .env outside the document root.
+5. Run php -l public/index.php and php tests/smoke.php after configuring MySQL.
 
-The app reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS`. Do not commit `.env`, secrets, or production credentials.
+### Docker deployment
+See the repository-root DEPLOYMENT.md, Dockerfile, and compose.yaml. Production requires HTTPS, APP_ENV=production, SESSION_SECURE=true, strong secrets, a least-privilege DB account, backups, monitoring and a staging verification pass.
 
-### Important limitations
-This is an MVP, not a production-ready tutoring service. It currently does not provide email-based password reset, payments, messaging, video sessions, tutor verification, reviews, an admin console, a Flutter client, automated scheduling-conflict detection, or robust time-zone handling. Tutor role selection is self-service and is not a verification process. Add rate limiting, operational monitoring, backups, secure cookie settings, and deployment hardening before production use.
+### Known release limitations
+This is a technically deployable MVP, **not yet ready for an unrestricted public tutoring launch**. It has no email verification/password reset, payments, messaging, video sessions, tutor vetting, reviews, admin moderation, abuse reporting, privacy/retention workflow, or external monitoring. Tutor role selection is self-service. Login throttling is session-scoped and must be supplemented by edge/WAF rate limiting. Session date handling uses the PHP server timezone rather than each user's timezone. Review legal/privacy obligations and operational controls before onboarding real users.
 
-### Validation
-Run `php -l public/index.php` and, after configuring MySQL, `php tests/smoke.php`. GitHub Actions runs syntax, Composer validation, schema import, and DB smoke checks for pushes and pull requests.
+### Test status
+The repository includes automated Chromium screenshots and flows for the landing page, mobile overflow, registration, profile persistence and dashboard navigation. A CI workflow is configured; a successful run and a separate staging/browser review must be confirmed before release.
